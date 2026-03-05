@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zidhan Mohamed — Journalist · Broadcaster · Founder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #060608;
+      --white: #f5f5f7;
+      --grey-100: #e8e8ed;
+      --grey-300: #a1a1a6;
+      --grey-500: #6e6e73;
+      --grey-700: #1d1d1f;
+      --grey-800: #111113;
+      --glass-bg: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.10);
+      --glass-border-bright: rgba(255,255,255,0.18);
+      --glow: rgba(255,255,255,0.06);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NOISE GRAIN OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ─── AMBIENT BACKGROUND GLOW ─── */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-glow::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(255,255,255,0.025) 0%, transparent 70%);
+      animation: pulseGlow 8s ease-in-out infinite alternate;
+    }
+    .bg-glow::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: 30%;
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(180,180,200,0.015) 0%, transparent 70%);
+      animation: pulseGlow 11s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes pulseGlow {
+      from { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      to   { opacity: 1;   transform: translateX(-50%) scale(1.08); }
+    }
+
+    /* ─── LAYOUT WRAPPER ─── */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ─── HERO / COVER SECTION ─── */
+    .hero {
+      position: relative;
+      padding-top: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.1s forwards;
+    }
+
+    /* Decorative cover band */
+    .cover-band {
+      position: absolute;
+      top: 0;
+      left: -24px;
+      right: -24px;
+      height: 160px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      overflow: hidden;
+    }
+    .cover-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 120px,
+        rgba(255,255,255,0.012) 120px,
+        rgba(255,255,255,0.012) 121px
+      );
+    }
+    .cover-band::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        180deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.008) 40px,
+        rgba(255,255,255,0.008) 41px
+      );
+    }
+
+    /* ─── PROFILE PICTURE ─── */
+    .avatar-wrap {
+      position: relative;
+      margin-top: 60px;
+      z-index: 2;
+    }
+    .avatar-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.06));
+      position: relative;
+    }
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+      z-index: -1;
+    }
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: var(--grey-700);
+    }
+    /* Placeholder avatar when no image */
+    .avatar-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a1a1e, #2a2a2f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── IDENTITY ─── */
+    .identity {
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.35s forwards;
+    }
+    .name {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 2.9rem);
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: var(--white);
+    }
+    .name em {
+      font-style: italic;
+      color: var(--grey-300);
+    }
+    .tagline {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-500);
+    }
+
+    /* ─── FOLLOWER PILL ─── */
+    .follower-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      padding: 6px 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 100px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.75rem;
+      color: var(--grey-300);
+      letter-spacing: 0.05em;
+    }
+    .follower-pill .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+    }
+    .follower-pill strong {
+      font-weight: 500;
+      color: var(--white);
+      font-size: 0.82rem;
+    }
+
+    /* ─── BIO HEADLINE ─── */
+    .bio-headline {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--grey-300);
+      max-width: 460px;
+    }
+    .bio-headline strong {
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--glass-border-bright), transparent);
+      margin: 40px 0;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.7s forwards;
+    }
+
+    /* ─── SECTION LABEL ─── */
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--grey-500);
+      margin-bottom: 18px;
+    }
+
+    /* ─── ABOUT SECTION ─── */
+    .about-section {
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.55s forwards;
+    }
+    .about-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      position: relative;
+      overflow: visible;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    }
+
+    .bio-text {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: var(--grey-300);
+      font-weight: 300;
+    }
+    .bio-text p { margin-bottom: 12px; }
+    .bio-text p:last-child { margin-bottom: 0; }
+    .bio-text strong { color: var(--white); font-weight: 400; }
+
+    .bio-truncated {
+  overflow: hidden;
+  max-height: 160px;
+  transition: max-height 0.75s cubic-bezier(0.4,0,0.2,1);
+  /* Add this to ensure content isn't clipped */
+  overflow-y: visible;
+}
+    .bio-truncated.expanded { max-height: 3000px; }
+
+    .bio-fade {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(transparent, rgba(6,6,8,0.95));
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .bio-truncated.expanded .bio-fade { opacity: 0; }
+
+    .read-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      background: none;
+      border: none;
+      color: var(--grey-300);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.2s ease;
+    }
+    .read-more-btn:hover { color: var(--white); }
+    .read-more-btn svg {
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .read-more-btn.expanded svg { transform: rotate(180deg); }
+
+    /* ─── SOCIAL LINKS SECTION ─── */
+    .social-section {
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.75s forwards;
+    }
+
+    .social-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      text-decoration: none;
+      color: var(--white);
+      transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s cubic-bezier(0.34,1.56,0.64,1),
+        box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .social-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    }
+    .social-card:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: var(--glass-border-bright);
+      transform: scale(0.985) translateY(-1px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .social-card:active {
+      transform: scale(0.975);
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .social-icon svg { width: 18px; height: 18px; fill: var(--white); }
+
+    .social-info { flex: 1; }
+    .social-platform {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey-500);
+      font-weight: 400;
+    }
+    .social-handle {
+      font-size: 0.88rem;
+      color: var(--white);
+      font-weight: 300;
+      margin-top: 1px;
+    }
+
+    .social-arrow {
+      color: var(--grey-500);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .social-card:hover .social-arrow {
+      transform: translate(2px, -2px);
+      color: var(--grey-300);
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--grey-700);
+      letter-spacing: 0.1em;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.2s forwards;
+    }
+    .footer span { color: var(--grey-500); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 480px) {
+      .page-wrap { padding: 0 16px 64px; }
+      .cover-band { left: -16px; right: -16px; }
+      .hero { padding-top: 48px; }
+      .avatar-ring { width: 100px; height: 100px; }
+      .about-card { padding: 20px; }
+      .social-card { padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <div class="page-wrap">
+
+    <!-- ─── HERO ─── -->
+    <section class="hero">
+      <div class="cover-band"></div>
+
+      <div class="avatar-wrap">
+        <div class="avatar-ring">
+          <!-- Swap src to your actual image path, e.g. images/pp.jpg -->
+          <img
+            class="avatar-img"
+            src="images/pp.jpg"
+            alt="Zidhan Mohamed"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="avatar-placeholder" style="display:none;">ZM</div>
+        </div>
+      </div>
+
+      <div class="identity">
+        <h1 class="name">Zidhan <em>Mohamed</em></h1>
+        <p class="tagline">Journalist · Broadcaster · Founder</p>
+
+        <div class="follower-pill">
+          <span class="dot"></span>
+          <strong>23.7k</strong>
+          <span>Net Followers</span>
+        </div>
+
+        <p class="bio-headline">
+          <strong>First person with multiple physical disabilities</strong> to work as a full-time journalist in the Maldives.
+          Founder <strong>@Vaadhoo Live</strong> · News Editor <strong>@Mendhuru TV</strong>
+        </p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── ABOUT ─── -->
+    <section class="about-section">
+      <p class="section-label">About</p>
+      <div class="about-card">
+        <div class="bio-truncated" id="bioTruncated">
+          <div class="bio-text">
+  <p><strong>Zidhan Mohamed</strong> is a <strong>Maldivian journalist, broadcaster, media founder, awareness advocate, and lyricist</strong>, widely recognized as the <strong>first person with multiple physical disabilities to work as a full-time journalist in the Maldives</strong>.</p>
+  <p>Born on <strong>27th February 1999</strong> at <strong>Raa Un'goofaaru Regional Hospital</strong>, Zidhan is the first son of <strong>Rahuma Abdul Razzaq</strong> and <strong>Mohamed Riyaz</strong>. He has a younger brother, <strong>Ahmed Ziyaan</strong>, and a younger sister, <strong>Zeeshan Mohamed</strong>.</p>
+  <p>He spent part of his early childhood in <strong>Raa Kandholhudhoo</strong>, where his father was a teacher at <strong>Raa Atoll School</strong>. Later, the family returned to their homeland, <strong>Raa Vaadhoo</strong>, where he was raised in a close-knit island community.</p>
+  <p>Zidhan completed his education at <strong>Raa Vaadhoo School in 2016</strong> before moving to Malé. He earned a <strong>Diploma in Graphics and Multimedia and Information Technology</strong> from <strong>Mianz College</strong>.</p>
+  <h3>Journalism Career</h3>
+  <p>Zidhan began his professional media journey in <strong>2017 at Dhuvas Online</strong> as an online news reporter. He later worked at <strong>Miadhu Daily</strong> as an Online Journalist, strengthening his reporting and editorial experience.</p>
+  <p>In <strong>2020</strong>, he made his first television appearance on <strong>Sangu TV</strong>, marking his entry into broadcast journalism. His broadcasting career advanced significantly in <strong>2021 at VTV</strong>, where he hosted live programs, covered major national events, and conducted on-location reporting.</p>
+  <p>In <strong>2024</strong>, Zidhan joined <strong>Aslu TV</strong> to inaugurate the channel, becoming its <strong>first on-screen face</strong>. After one year and eight months, he continued his journey at <strong>Mendhuru TV</strong>, where he currently serves as a <strong>News Editor and Shift In-Charge</strong>.</p>
+  <h3>International Recognition</h3>
+  <p>In <strong>2025</strong>, Zidhan achieved a significant milestone by appearing live on <strong>Al Mayadeen TV of Lebanon</strong> during the 23:00 hours news bulletin. This marked his <strong>first appearance on international media</strong>, representing Maldivian journalism on a global platform.</p>
+  <h3>Founder & Media Leadership</h3>
+  <p>In <strong>2023</strong>, Zidhan founded <strong>Vaadhoo Live</strong>, an independent news media platform known for its fast and reliable reporting. He serves as the <strong>Editor-in-Chief</strong> while actively managing and expanding the platform.</p>
+  <h3>Media Awareness & Advocacy</h3>
+  <p>Beyond newsroom responsibilities, Zidhan actively conducts journalism awareness campaigns and workshops across various schools and islands in the Maldives under the program titled <strong>"Media in 21st Century – Journalism Awareness"</strong>.</p>
+  <p>His awareness initiatives aim to inspire young minds, strengthen media literacy, and promote responsible journalism throughout the country.</p>
+  <h3>Beyond Journalism</h3>
+  <p>Coming from a middle-class family, Zidhan's life story reflects resilience and determination. Born with multiple physical disabilities, he broke barriers to become the <strong>first multiple physical disability person working full-time in Maldivian journalism</strong>.</p>
+  <p>Alongside journalism, he writes lyrics and stories—both as a passion and on a commercial basis. His journey stands as a testament to <strong>perseverance, courage, and an unwavering commitment</strong> to telling stories that matter locally and internationally.</p>
+</div> 
+          <div class="bio-fade" id="bioFade"></div>
+        </div>
+        <button class="read-more-btn" id="readMoreBtn" onclick="toggleBio()">
+          <span id="readMoreText">Read more</span>
+          <svg id="readMoreIcon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── SOCIAL LINKS ─── -->
+    <section class="social-section">
+      <p class="section-label">Connect &amp; Follow</p>
+
+      <div class="social-grid">
+
+        <!-- TikTok -->
+        <a class="social-card" href="https://www.tiktok.com/@liyaakujjaa" target="_blank" rel="noopener noreferrer">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/>
+            </svg>
+          </div>
+          <div class="social-info">
+            <div class="social-platform">TikTok</div>
+            <div class="social-handle">@liyaakujjaa</div>
+          </div>
+          <svg class="social-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <!-- Instagram -->
+        <a class="social-card" href="https://www.instagram.com/liyaakujjaa" target="_blank" rel="noopener noreferrer">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </div>
+          <div class="social-info">
+            <div class="social-platform">Instagram</div>
+            <div class="social-handle">@liyaakujjaa</div>
+          </div>
+          <svg class="social-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <!-- Facebook -->
+        <a class="social-card" href="https://www.facebook.com/LiyaaKujjaa/" target="_blank" rel="noopener noreferrer">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </div>
+          <div class="social-info">
+            <div class="social-platform">Facebook</div>
+            <div class="social-handle">@LiyaaKujjaa</div>
+          </div>
+          <svg class="social-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <!-- Twitter / X -->
+        <a class="social-card" href="https://x.com/liyaakujjaa" target="_blank" rel="noopener noreferrer">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </div>
+          <div class="social-info">
+            <div class="social-platform">X / Twitter</div>
+            <div class="social-handle">@liyaakujjaa</div>
+          </div>
+          <svg class="social-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer">
+      Built for <span>Zidhan Mohamed</span> &nbsp;·&nbsp; © 2025
+    </footer>
+
+  </div>
+
+  <script>
+    function toggleBio() {
+      const truncated = document.getElementById('bioTruncated');
+      const btn = document.getElementById('readMoreBtn');
+      const text = document.getElementById('readMoreText');
+      const icon = document.getElementById('readMoreIcon');
+
+      const isExpanded = truncated.classList.toggle('expanded');
+      btn.classList.toggle('expanded', isExpanded);
+      text.textContent = isExpanded ? 'Read less' : 'Read more';
+    }
+  </script>
+
+</body>
+</html>
